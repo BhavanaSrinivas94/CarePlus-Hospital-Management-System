@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePlus | Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+<!-- CAREPLUS MAIN HEADER -->
+<header class="careplus-header">
+
+    <a href="#dashboard" class="brand">
+        <span class="brand-icon">✚</span>
+        <span class="brand-name">CarePlus</span>
+    </a>
+
+    <nav class="main-navigation">
+        <a href="#dashboard" class="nav-link active">Dashboard</a>
+        <a href="#patients" class="nav-link">Patients</a>
+        <a href="#doctors" class="nav-link">Doctors</a>
+        <a href="#appointments" class="nav-link">Appointments</a>
+        <a href="#billing" class="nav-link">Billing</a>
+    </nav>
+
+    <div class="admin-profile">
+        <div class="admin-avatar">A</div>
+        <div class="admin-details">
+            <strong>Admin</strong>
+            <small>Administrator</small>
+        </div>
+    </div>
+
+</header>
+
+
+
+    <main class="main-content">
+
+        <!-- WELCOME BANNER -->
+        <div class="welcome-banner">
+            <div class="welcome-content">
+                <span class="welcome-tag">WELCOME TO CAREPLUS</span>
+                <h1>Hospital Dashboard</h1>
+                <p>Manage your hospital operations with ease and efficiency.</p>
+            </div>
+
+            <div class="welcome-icon">✚</div>
+        </div>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section">
+
+            <h2>Dashboard Overview</h2>
+
+            <div class="stats">
+
+                <div class="card blue">
+                    <span>Total Patients</span>
+                    <h2>1,250</h2>
+                    <p>Registered patients</p>
+                </div>
+
+                <div class="card green">
+                    <span>Total Doctors</span>
+                    <h2>45</h2>
+                    <p>Available specialists</p>
+                </div>
+
+                <div class="card orange">
+                    <span>Appointments</span>
+                    <h2>86</h2>
+                    <p>Today's appointments</p>
+                </div>
+
+                <div class="card purple">
+                    <span>Departments</span>
+                    <h2>12</h2>
+                    <p>Hospital departments</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PATIENT MANAGEMENT -->
+        <section id="patients" class="section">
+
+            <h2>Patient Management</h2>
+
+            <div class="panel">
+
+                <h3 id="patient-form-title">Register New Patient</h3>
+
+                <form id="patientForm">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Patient Name</label>
+                            <input type="text" id="patientName"
+                                placeholder="Enter patient name"
+                                minlength="2" required>
+                        </div>
+
+                        <div>
+                            <label>Age</label>
+                            <input type="number" id="patientAge"
+                                placeholder="Enter age"
+                                min="1" max="120" required>
+                        </div>
+
+                        <div>
+                            <label>Gender</label>
+                            <select id="patientGender" required>
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Contact Number</label>
+                            <input type="tel" id="patientContact"
+                                placeholder="Enter 10-digit number"
+                                pattern="[0-9]{10}"
+                                maxlength="10" required>
+                        </div>
+
+                        <div class="full">
+                            <label>Disease / Health Concern</label>
+                            <input type="text" id="patientDisease"
+                                placeholder="Enter health concern"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" id="patientSubmit">
+                        Register Patient
+                    </button>
+
+                    <button type="button" id="cancelEdit"
+                        style="display:none; background:#64748b;">
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- PATIENT RECORDS -->
+            <div class="panel" style="margin-top:25px;">
+
+                <h3>Patient Records</h3>
+
+                <div class="form-grid" style="margin:20px 0;">
+
+                    <div>
+                        <label>Search Patient</label>
+                        <input type="search" id="patientSearch"
+                            placeholder="Search by patient name...">
+                    </div>
+
+                    <div>
+                        <label>Filter by Gender</label>
+                        <select id="genderFilter">
+                            <option value="">All Genders</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="table-panel">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Contact</th>
+                                <th>Health Concern</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="patientTableBody">
+                            <tr>
+                                <td colspan="7">No patients registered yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DOCTOR MANAGEMENT -->
+        <section id="doctors" class="section">
+
+            <h2>Our Doctors</h2>
+
+            <div class="doctor-search-panel">
+
+                <div>
+                    <label>Search Doctor</label>
+                    <input type="search" id="doctorSearch"
+                        placeholder="Search by doctor name...">
+                </div>
+
+                <div>
+                    <label>Filter by Specialization</label>
+                    <select id="doctorSpecialization">
+                        <option value="">All Specializations</option>
+                        <option value="Cardiologist">Cardiologist</option>
+                        <option value="Dentist">Dentist</option>
+                        <option value="Neurologist">Neurologist</option>
+                    </select>
+                </div>
+
+                <div class="doctor-reset">
+                    <button type="button" id="resetDoctorFilter">
+                        Reset Filters
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="doctor-grid">
+
+                <div class="doctor-card">
+                    <div class="doctor-icon">⚕</div>
+                    <h3>Dr. Arun Kumar</h3>
+                    <p>Cardiologist</p>
+                    <span>Available</span>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-icon">⚕</div>
+                    <h3>Dr. Priya Sharma</h3>
+                    <p>Dentist</p>
+                    <span>Available</span>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-icon">⚕</div>
+                    <h3>Dr. Rahul Verma</h3>
+                    <p>Neurologist</p>
+                    <span>Available</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPOINTMENT MANAGEMENT -->
+        <section id="appointments" class="section">
+
+            <h2>Appointment Management</h2>
+
+            <div class="panel">
+
+                <h3 id="appointment-form-title">Book New Appointment</h3>
+
+                <form id="appointmentForm">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Select Patient</label>
+                            <select id="appointmentPatient" required>
+                                <option value="">Select registered patient</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Select Doctor</label>
+                            <select id="appointmentDoctor" required>
+                                <option value="">Select doctor</option>
+                                <option value="Dr. Arun Kumar">Dr. Arun Kumar - Cardiologist</option>
+                                <option value="Dr. Priya Sharma">Dr. Priya Sharma - Dentist</option>
+                                <option value="Dr. Rahul Verma">Dr. Rahul Verma - Neurologist</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Appointment Date</label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+
+                        <div>
+                            <label>Appointment Time</label>
+                            <input type="time" id="appointmentTime" required>
+                        </div>
+
+                        <div class="full">
+                            <label>Reason for Appointment</label>
+                            <input type="text" id="appointmentReason"
+                                placeholder="Enter reason for appointment"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" id="appointmentSubmit">
+                        Book Appointment
+                    </button>
+
+                    <button type="button" id="cancelAppointmentEdit"
+                        style="display:none; background:#64748b;">
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- APPOINTMENT RECORDS -->
+            <div class="panel" style="margin-top:25px;">
+
+                <h3>Appointment Records</h3>
+
+                <div class="form-grid" style="margin:20px 0;">
+
+                    <div>
+                        <label>Search Appointment</label>
+                        <input type="search" id="appointmentSearch"
+                            placeholder="Search patient or doctor...">
+                    </div>
+
+                    <div>
+                        <label>Filter by Status</label>
+                        <select id="appointmentStatusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="table-panel">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="appointmentTableBody">
+                            <tr>
+                                <td colspan="8">No appointments booked yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BILLING MANAGEMENT -->
+        <section id="billing" class="section">
+
+            <h2>Billing Management</h2>
+
+            <div class="billing-form">
+
+                <h3>Generate Patient Invoice</h3>
+
+                <form id="billForm">
+
+                    <label>Select Patient</label>
+                    <select id="billPatient" required>
+                        <option value="">Select Patient</option>
+                    </select>
+
+                    <label>Consultation Fee (₹)</label>
+                    <input type="number" id="consultationFee"
+                        min="0" step="0.01" value="0" required>
+
+                    <label>Medicine Charges (₹)</label>
+                    <input type="number" id="medicineCharges"
+                        min="0" step="0.01" value="0" required>
+
+                    <label>Room Charges (₹)</label>
+                    <input type="number" id="roomCharges"
+                        min="0" step="0.01" value="0" required>
+
+                    <label>Other Charges (₹)</label>
+                    <input type="number" id="otherCharges"
+                        min="0" step="0.01" value="0" required>
+
+                    <h3>Total: ₹<span id="billTotal">0.00</span></h3>
+
+                    <button type="submit">Generate Invoice</button>
+
+                </form>
+
+            </div>
+
+
+            <!-- INVOICE PREVIEW -->
+            <div id="invoicePreview" class="invoice-preview" hidden>
+
+                <h2>CarePlus Hospital</h2>
+                <h3>Patient Invoice</h3>
+
+                <p>Patient: <span id="invoicePatient"></span></p>
+                <p>Date: <span id="invoiceDate"></span></p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Consultation Fee</td>
+                            <td id="invoiceConsultation"></td>
+                        </tr>
+                        <tr>
+                            <td>Medicine Charges</td>
+                            <td id="invoiceMedicine"></td>
+                        </tr>
+                        <tr>
+                            <td>Room Charges</td>
+                            <td id="invoiceRoom"></td>
+                        </tr>
+                        <tr>
+                            <td>Other Charges</td>
+                            <td id="invoiceOther"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Grand Total: <span id="invoiceTotal"></span></h3>
+
+                <button type="button" id="printInvoice">
+                    Print Invoice
+                </button>
+
+            </div>
+
+
+            <!-- BILLING HISTORY -->
+            <div class="billing-history">
+
+                <h3>Invoice History</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="billingHistoryBody"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 CarePlus Hospital Management System
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
